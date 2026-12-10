@@ -250,6 +250,7 @@ def kea_parse_subnet(subnet, config):
 
     if 'static_mapping' in config:
         reservations = []
+        out['reservations-in-subnet'] = True
         for host, host_config in config['static_mapping'].items():
             if 'disable' in host_config:
                 continue
