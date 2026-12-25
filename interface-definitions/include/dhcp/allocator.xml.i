@@ -7,20 +7,19 @@
     </completionHelp>
     <valueHelp>
       <format>iterative</format>
-      <description>Distribute unused IP addresses sequentially</description>
+      <description>Distribute unused IP addresses sequentially (default)</description>
     </valueHelp>
     <valueHelp>
       <format>random</format>
-      <description>Distribute unused IP addresses at random</description>
+      <description>Unused IP addresses to distribute are chosen at random</description>
     </valueHelp>
     <valueHelp>
       <format>flq</format>
-      <description>Distribute unused IP addresses from an in-memory queue for rapid performance. Use caution - consumes more memory and may delay server startup and reconfiguration times, especially for subnets wider than /16.</description>
+      <description>Distribute unused IP addresses from an in-memory queue for rapid performance.\nUse caution - consumes more memory and may delay server startup and reconfiguration times, especially for subnets wider than /16.</description>
     </valueHelp>
     <constraint>
       <regex>(iterative|random|flq)</regex>
     </constraint>
   </properties>
-  <defaultValue>iterative</defaultValue>
 </leafNode>
 <!-- include end -->
