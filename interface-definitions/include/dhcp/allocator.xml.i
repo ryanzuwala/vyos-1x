@@ -15,7 +15,7 @@
     </valueHelp>
     <valueHelp>
       <format>flq</format>
-      <description>Distribute unused IP addresses from an in-memory queue for rapid performance. Use caution - consumes more memory and may delay server startup and reconfiguration times, especially for subnets wider than /16.</description>
+      <description>Distribute unused IP addresses from an in-memory queue for rapid performance.\n\t\t\tUse caution - consumes more memory and may delay server startup and reconfiguration times, especially for subnets wider than /16.</description>
     </valueHelp>
     <constraint>
       <regex>(iterative|random|flq)</regex>
