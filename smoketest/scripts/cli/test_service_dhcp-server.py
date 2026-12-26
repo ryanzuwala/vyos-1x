@@ -1439,7 +1439,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
         # The subnet within the third shared network should not override the allocator either
         self.assertNotIn(
             'allocator',
-            obj['Dhcp4']['shared-networks'][2]['subnet'][0]
+            obj['Dhcp4']['shared-networks'][2]['subnet4'][0]
         )
 
         # Check for running process
