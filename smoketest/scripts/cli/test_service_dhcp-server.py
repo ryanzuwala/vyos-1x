@@ -1418,14 +1418,14 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
 
         # the first subnet within the second shared network should have the random allocator
         self.verify_config_value(
-            obj, ['Dhcp4', 'shared-networks', 1, 'subnet', '192.0.1.0/24'],
+            obj, ['Dhcp4', 'shared-networks', 1, 'subnet4', 0],
             'allocator',
             'random',
         )
 
         # the second subnet within the second shared network should have the FLQ allocator
         self.verify_config_value(
-            obj, ['Dhcp4', 'shared-networks', 1, 'subnet', '192.0.3.0/24'],
+            obj, ['Dhcp4', 'shared-networks', 1, 'subnet4', 1],
             'allocator',
             'flq',
         )
