@@ -1285,7 +1285,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
         # Check for running process
         self.verify_service_running()
 
-    def test_dhcp_kea_allocators(self):
+    def test_dhcp_allocators(self):
         lease_time = '14400'
         
         for network in ['0', '1', '2']:
