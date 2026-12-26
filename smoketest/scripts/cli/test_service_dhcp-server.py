@@ -1286,44 +1286,6 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
         self.verify_service_running()
 
     def test_dhcp_kea_allocators(self):
-        shared_net_name = 'ALLOCATOR-SMOKE-TEST'
-
-        range_0_start = inc_ip(subnet, 10)
-        range_0_stop = inc_ip(subnet, 20)
-        range_1_start = inc_ip(subnet, 40)
-        range_1_stop = inc_ip(subnet, 50)
-
-        self.setup_single_pool_range(
-            range_0_start, range_0_stop, range_1_start, range_1_stop, shared_net_name
-        )
-        
-        # commit changes
-        self.cli_commit()
-
-        # load config file
-        config = read_file(KEA4_CONF)
-        obj = loads(config)
-
-        # Ensure the global default allocator is iterative if unconfigured
-        self.verify_config_value(
-            obj, ['Dhcp4'], 'allocator', 'iterative'
-        )
-
-        # Change the global default allocator and verify the config file changed
-        self.cli_set(base_path + ['allocator', 'random'])
-        
-        # commit changes
-        self.cli_commit()
-
-        # load config file
-        config = read_file(KEA4_CONF)
-        obj = loads(config)
-
-        self.verify_config_value(
-            obj, ['Dhcp4'], 'allocator', 'random'
-        )
-
-        # Now create some networks and override the global default allocator
         lease_time = '14400'
         
         for network in ['0', '1', '2']:
@@ -1420,6 +1382,26 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
         config = read_file(KEA4_CONF)
         obj = loads(config)
 
+        # Ensure the global default allocator is iterative if unconfigured
+        self.verify_config_value(
+            obj, ['Dhcp4'], 'allocator', 'iterative'
+        )
+
+        # Change the global default allocator and verify the config file changed
+        self.cli_set(base_path + ['allocator', 'random'])
+
+        # commit changes
+        self.cli_commit()
+
+        # load config file
+        config = read_file(KEA4_CONF)
+        obj = loads(config)
+
+        # The global default allocator should now be random
+        self.verify_config_value(
+            obj, ['Dhcp4'], 'allocator', 'random'
+        )
+
         # the first shared network should have the FLQ allocator
         self.verify_config_value(
             obj, ['Dhcp4', 'shared-networks', 0],
@@ -1459,6 +1441,9 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
             'allocator',
             obj['Dhcp4']['shared-networks'][2]['subnet'][0]
         )
+
+        # Check for running process
+        self.verify_service_running()
 
     def test_dhcp_high_availability(self):
         shared_net_name = 'FAILOVER'
