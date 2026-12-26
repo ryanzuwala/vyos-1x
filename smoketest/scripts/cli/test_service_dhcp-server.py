@@ -1321,15 +1321,15 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
         self.cli_set(base_path + ['shared-network-name', 'VyOS-SMOKETEST-1', 'subnet', '192.0.1.0/24', 'allocator', 'random'])
 
         # Create a second subnet in the second shared network
-        range_2_start = inc_ip('192.0.2.0/24', 10)
-        range_2_stop = inc_ip('192.0.2.0/24', 20)
+        range_2_start = inc_ip('192.0.3.0/24', 10)
+        range_2_stop = inc_ip('192.0.3.0/24', 20)
         self.cli_set(
             base_path
             + [
                 'shared-network-name',
                 'VyOS-SMOKETEST-1',
                 'subnet',
-                '192.0.2.0/24',
+                '192.0.3.0/24',
                 'subnet-id',
                 '4'
             ]
@@ -1341,7 +1341,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
                 'shared-network-name',
                 'VyOS-SMOKETEST-1',
                 'subnet',
-                '192.0.2.0/24',
+                '192.0.3.0/24',
                 'range',
                 '2',
                 'start',
@@ -1355,7 +1355,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
                 'shared-network-name',
                 'VyOS-SMOKETEST-1',
                 'subnet',
-                '192.0.2.0/24',
+                '192.0.3.0/24',
                 'range',
                 '2',
                 'stop',
@@ -1369,7 +1369,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
                 'shared-network-name',
                 'VyOS-SMOKETEST-1',
                 'subnet',
-                '192.0.2.0/24',
+                '192.0.3.0/24',
                 'allocator',
                 'flq',
             ]
@@ -1425,7 +1425,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
 
         # the second subnet within the second shared network should have the FLQ allocator
         self.verify_config_value(
-            obj, ['Dhcp4', 'shared-networks', 1, 'subnet', '192.0.2.0/24'],
+            obj, ['Dhcp4', 'shared-networks', 1, 'subnet', '192.0.3.0/24'],
             'allocator',
             'flq',
         )
