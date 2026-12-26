@@ -1331,7 +1331,7 @@ class TestServiceDHCPServer(VyOSUnitTestSHIM.TestCase):
                 'subnet',
                 '192.0.2.0/24',
                 'subnet-id',
-                '3'
+                '4'
             ]
         )
 
