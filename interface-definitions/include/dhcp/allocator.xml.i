@@ -7,7 +7,7 @@
     </completionHelp>
     <valueHelp>
       <format>iterative</format>
-      <description>Distribute unused IP addresses sequentially (default)</description>
+      <description>Distribute unused IP addresses sequentially</description>
     </valueHelp>
     <valueHelp>
       <format>random</format>
